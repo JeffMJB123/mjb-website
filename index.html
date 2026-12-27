@@ -70,10 +70,10 @@ section{padding-block:clamp(52px,7vw,88px)}
 .pm .big{font:800 54px/1 "Sofia Sans Condensed",sans-serif;color:#ff6a4d}
 .contact{background:var(--char);color:#fff}
 .contact .lead{color:#c9d0d4}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
 .cc{background:var(--char2);border-radius:12px;padding:22px;text-decoration:none;display:block}
 .cc small{display:block;color:#aeb7bc;font-size:14px}
-.cc strong{display:block;font:800 30px/1.15 "Sofia Sans Condensed",sans-serif;margin-top:4px;overflow-wrap:anywhere}
+.cc strong{display:block;font:800 clamp(20px,2.3vw,30px)/1.15 "Sofia Sans Condensed",sans-serif;margin-top:4px;white-space:nowrap}
 .cc:hover{background:#30373b}
 footer{background:#121517;color:#97a1a6;font-size:14px;padding-block:28px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center}
@@ -235,8 +235,7 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
   <h2>Ask for an estimate</h2>
   <p class="lead">Call or text with what you need and where you are.</p>
   <div class="cards">
-   <a class="cc" href="tel:+15016284987"><small>Call</small><strong>501-628-4987</strong></a>
-   <a class="cc" href="sms:+15016284987"><small>Text</small><strong>501-628-4987</strong></a>
+   <a class="cc" href="tel:+15016284987"><small>Call or text</small><strong>501-628-4987</strong></a>
    <a class="cc" href="mailto:jeff@mjbsolutionsllc.com?subject=Estimate%20request"><small>Email</small><strong>jeff@mjbsolutionsllc.com</strong></a>
    <a class="cc" href="https://www.facebook.com/MJBSllc"><small>Facebook</small><strong>facebook.com/MJBSllc</strong></a>
   </div>
