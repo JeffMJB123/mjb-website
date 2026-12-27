@@ -79,6 +79,14 @@ footer{background:#121517;color:#97a1a6;font-size:14px;padding-block:28px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center}
 footer img{width:38px;vertical-align:middle;margin-right:10px}
 figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.score{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:26px;color:var(--soft)}
+.score .n{font:800 68px/1 "Sofia Sans Condensed",sans-serif;color:var(--ink)}
+.stars{color:var(--red);font-size:22px;letter-spacing:2px}
+.revs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.rev{background:var(--band);border-radius:12px;padding:24px;margin:0;display:flex;flex-direction:column;gap:14px}
+.rev p{margin:0;font-size:17px}
+.rev footer{background:none;padding:0;color:var(--soft);font-size:14px;display:block}
+.rev footer b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -198,10 +206,11 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
 <section id="reviews">
  <div class="wrap">
   <h2>What clients say</h2>
-  <p class="lead">Read what our clients say about working with us.</p>
-  <div class="acts" style="display:flex;flex-wrap:wrap;gap:12px">
+  <div class="score"><span class="n">4.8</span><span><span class="stars" aria-label="4.8 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><br>from 17 Google reviews</span></div>
+  <div class="revs" id="revs"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px">
+   <a class="btn red" href="https://www.google.com/maps/place/MJB+Solutions+llc/@34.9763074,-91.8071619,17z/data=!3m1!4b1!4m6!3m5!1s0x81056a5b4dca3f79:0xb3b6b6b4a3f08845!8m2!3d34.976303!4d-91.804587!16s%2Fg%2F11rjm_jglt">Read all our Google reviews</a>
    <a class="btn line" href="https://www.homeadvisor.com/rated.MJBSolutionsLLC.126371053.html">Reviews on HomeAdvisor</a>
-   <a class="btn line" href="https://www.facebook.com/MJBSllc">Find us on Facebook</a>
   </div>
  </div>
 </section>
@@ -266,6 +275,12 @@ const sv=(k)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 document.getElementById('svcs').innerHTML=svcs.map(([k,t,d])=>'<div class="svc">'+sv(k)+'<h3>'+t+'</h3><p>'+d+'</p></div>').join('');
 const towns=['Ward','Cabot','Austin','Sherwood','Jacksonville','Beebe','Lonoke','Carlisle'];
 document.getElementById('towns').innerHTML=towns.map((t,i)=>'<li'+(i?'':' class="home"')+'>'+t+'</li>').join('')+'<li>and nearby</li>';
+const revs=[
+ ['Jeff came by the bowling center in Cabot and refelted the pool table with new felt. It looks great. I\'ve used MJB Solutions before for other projects. The results are always professionally done and exceed my expectations.','William A.','Pool table refelt, Cabot'],
+ ['Excellent work they went above and beyond. hard to find that Excellence in craftsmanship like that now days. Will definitely request to use them again and recommended to friends and family.','Obed G.',''],
+ ['They did a great job on my popcorn ceiling repair and painting the ceiling.','Judy W.','Ceiling repair and painting'],
+ ['They remodeled my bathroom and did a great job!','Google review','Bathroom remodel']];
+document.getElementById('revs').innerHTML=revs.map(([q,n,j])=>'<blockquote class="rev"><span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>'+q+'</p><footer><b>'+n+'</b>'+(j?' · '+j:'')+'</footer></blockquote>').join('');
 }
 </script>
 </body>
